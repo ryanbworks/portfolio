@@ -1,9 +1,11 @@
 // Páginas dos projetos: simulações interativas e ampliação das imagens.
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* As páginas em inglês carregam textos-en.js antes deste arquivo. */
+const t = texto => window.textos?.[texto] ?? texto;
 const criar = (tag, classe, texto) => {
   const e = document.createElement(tag);
   if (classe) e.className = classe;
-  if (texto) e.textContent = texto;
+  if (texto) e.textContent = t(texto);
   return e;
 };
 const botao = (texto, acao, classe = 'acao') => {
@@ -25,7 +27,7 @@ const palco = document.querySelector('.palco');
 const passos = [...document.querySelectorAll('.fluxo .passos li')];
 const etapa = criar('p', 'etapa');
 const passo = n => passos.forEach((p, i) => {
-  if (i === n - 1) etapa.textContent = `Etapa ${n} de ${passos.length}: ${p.querySelector('h3').textContent}`;
+  if (i === n - 1) etapa.textContent = `${t('Etapa')} ${n} ${t('de')} ${passos.length}: ${p.querySelector('h3').textContent}`;
   p.classList.toggle('ativo', i === n - 1);
   i === n - 1 ? p.setAttribute('aria-current', 'step') : p.removeAttribute('aria-current');
 });
@@ -49,22 +51,22 @@ const demos = {
       const c = casos[i], espera = nova();
       [...menu.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
       tela.replaceChildren(); passo(1);
-      por('eu').append(c.msg);
+      por('eu').append(t(c.msg));
       await espera(800);
       const m = por('modelo', 'O modelo sugere');
-      const lista = c.dados.map(([k, v]) => { const l = criar('span', 'dado'); l.append(criar('i', '', k), v); m.append(l); return l; });
+      const lista = c.dados.map(([k, v]) => { const l = criar('span', 'dado'); l.append(criar('i', '', k), t(v)); m.append(l); return l; });
       await espera(1400); passo(2);
       const s = por('servidor', 'O servidor confere');
-      for (const [ok, t] of c.checagem) {
+      for (const [ok, item] of c.checagem) {
         await espera(650);
-        s.append(criar('span', ok ? 'ok' : 'nao', t));
+        s.append(criar('span', ok ? 'ok' : 'nao', item));
       }
       if (c.corta) lista[c.corta].classList.add('cortado');
       await espera(900);
       if (c.escolha) {
         const q = por('app', 'Qual Marina?');
         const linha = criar('div', 'escolha');
-        c.escolha.forEach(n => linha.append(botao(n, () => { passo(3); q.replaceChildren(criar('strong', '', `Guardado no perfil da ${n}.`)); })));
+        c.escolha.forEach(n => linha.append(botao(n, () => { passo(3); q.replaceChildren(criar('strong', '', t('Guardado no perfil da {}.').replace('{}', n))); })));
         q.append(linha);
         return;
       }
@@ -99,7 +101,7 @@ const demos = {
         const l = criar('div', 'pessoa');
         l.append(criar('b', '', 'Ana Souza'), criar('span', e.ativa ? 'selo' : 'selo off', e.ativa ? 'Ativa' : 'Desativada'));
         const setores = criar('div', 'opcoes');
-        setores.setAttribute('role', 'group'); setores.setAttribute('aria-label', 'Setor da Ana');
+        setores.setAttribute('role', 'group'); setores.setAttribute('aria-label', t('Setor da Ana'));
         ['RH', 'Financeiro', 'TI'].forEach(s => {
           const b = botao(s, () => { e.setor = s; e.dentro = false; e.recusou = false; desenhar(); }, 'opcao');
           b.setAttribute('aria-pressed', s === e.setor); setores.append(b);
@@ -128,7 +130,7 @@ const demos = {
     const nova = roteiro(), vagas = criar('div', 'vagas');
     const [uso, copia, baixado] = ['Em uso', 'Cópia guardada', 'Baixado'].map(n => {
       const v = criar('div', 'vaga'); v.append(criar('span', '', n), criar('b')); vagas.append(v);
-      return (texto, classe = '') => { v.className = 'vaga ' + (texto ? 'cheia ' : '') + classe; v.lastChild.textContent = texto || 'vazio'; };
+      return (texto, classe = '') => { v.className = 'vaga ' + (texto ? 'cheia ' : '') + classe; v.lastChild.textContent = texto || t('vazio'); };
     });
     const aviso = criar('p', 'aviso'), barra = criar('div', 'barra'), menu = criar('div', 'opcoes');
     aviso.setAttribute('aria-live', 'polite'); barra.append(criar('i'));
@@ -137,23 +139,24 @@ const demos = {
       const espera = nova();
       [...menu.children].forEach((b, i) => b.setAttribute('aria-pressed', !!i === falha));
       uso('2.0.1'); copia(''); baixado('2.0.2'); encher(0); passo(1);
-      aviso.textContent = 'Conferindo a assinatura da versão nova...';
-      await espera(1500); baixado('2.0.2', 'certo'); aviso.textContent = 'Assinatura válida.';
+      aviso.textContent = t('Conferindo a assinatura da versão nova...');
+      await espera(1500); baixado('2.0.2', 'certo'); aviso.textContent = t('Assinatura válida.');
       await espera(1100); passo(2);
-      copia('2.0.1'); uso('2.0.2'); baixado(''); aviso.textContent = 'Arquivo trocado. A versão antiga ficou guardada.';
+      copia('2.0.1'); uso('2.0.2'); baixado(''); aviso.textContent = t('Arquivo trocado. A versão antiga ficou guardada.');
       await espera(1500); passo(3);
-      aviso.textContent = 'Esperando a versão nova abrir a janela. Limite: 30 segundos.';
+      aviso.textContent = t('Esperando a versão nova abrir a janela. Limite: 30 segundos.');
       encher(falha ? 1 : .2, falha ? 3000 : 900);
       await espera(falha ? 3100 : 1200);
-      if (!falha) { uso('2.0.2', 'certo'); copia(''); aviso.textContent = 'A versão nova abriu e confirmou. Atualização concluída.'; return; }
-      uso('2.0.2', 'erro'); aviso.textContent = 'Nenhum sinal em 30 segundos.';
+      if (!falha) { uso('2.0.2', 'certo'); copia(''); aviso.textContent = t('A versão nova abriu e confirmou. Atualização concluída.'); return; }
+      uso('2.0.2', 'erro'); aviso.textContent = t('Nenhum sinal em 30 segundos.');
       await espera(1200); passo(4);
-      uso('2.0.1', 'certo'); copia(''); encher(0); aviso.textContent = 'A versão 2.0.1 voltou e reabriu.';
+      uso('2.0.1', 'certo'); copia(''); encher(0); aviso.textContent = t('A versão 2.0.1 voltou e reabriu.');
     }
     menu.append(botao('Atualização normal', () => rodar(false), 'opcao'), botao('Versão com defeito', () => rodar(true), 'opcao'));
     palco.append(menu, vagas, barra, aviso);
     return () => rodar(true);
   },
+
   homelab() {
     const casos = [
       ['Celular para o Jellyfin', 'Meu celular', 'fora de casa, pelo Tailscale', 'Jellyfin', 'rede de mídia', 1, 'Liberado. O Tailscale coloca o celular entre os meus aparelhos.'],
@@ -163,24 +166,24 @@ const demos = {
     ];
     const novo = roteiro(), menu = criar('div', 'opcoes'), rota = criar('div', 'rota'), fala = criar('p', 'veredito');
     const ponto = classe => { const p = criar('div', 'ponto ' + classe); p.append(criar('span'), criar('small')); return p; };
-    const encher = (p, a, b) => { p.children[0].textContent = a; p.children[1].textContent = b; };
+    const encher = (p, a, b) => { p.children[0].textContent = t(a); p.children[1].textContent = t(b); };
     const inicio = ponto('inicio'), meio = ponto('meio'), fim = ponto('fim'), pacote = criar('i', 'pacote');
     encher(meio, 'Proxmox', 'firewall'); rota.append(inicio, meio, fim, pacote); fala.setAttribute('role', 'status');
     async function rodar(n) {
       const espera = novo(), [, de, deRede, para, paraRede, regra, fimDaHistoria] = casos[n];
       [...menu.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
       rota.className = 'rota'; encher(inicio, de, deRede); encher(fim, para, paraRede);
-      rota.dataset.onde = 'saida'; fala.textContent = 'A conexão chega ao firewall.'; passo(0);
+      rota.dataset.onde = 'saida'; fala.textContent = t('A conexão chega ao firewall.'); passo(0);
       await espera(700); rota.dataset.onde = 'firewall';
       for (let r = 1; r <= regra; r++) {
         await espera(r === 1 ? 900 : 1100); passo(r);
-        fala.textContent = r < regra ? `Regra ${r}: não se aplica.` : `Regra ${r}: é esta que decide.`;
+        fala.textContent = r < regra ? `${t('Regra')} ${r}: ${t('não se aplica.')}` : `${t('Regra')} ${r}: ${t('é esta que decide.')}`;
       }
       await espera(1100);
       const passou = regra !== 3;
       rota.classList.add(passou ? 'passou' : 'barrou');
       if (passou) rota.dataset.onde = 'destino';
-      fala.textContent = fimDaHistoria;
+      fala.textContent = t(fimDaHistoria);
     }
     casos.forEach((c, i) => menu.append(botao(c[0], () => rodar(i), 'opcao')));
     palco.append(menu, rota, fala);
@@ -205,7 +208,7 @@ if (imagens.length) {
   janela.addEventListener('click', e => { if (e.target === janela || e.target === area) janela.close(); });
   document.body.append(janela);
   imagens.forEach(i => {
-    const b = criar('button', 'ampliar'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + i.alt);
+    const b = criar('button', 'ampliar'); b.type = 'button'; b.setAttribute('aria-label', t('Ampliar: ') + i.alt);
     i.replaceWith(b); b.append(i);
     b.addEventListener('click', () => {
       foto.src = i.src; foto.alt = i.alt; foto.width = i.naturalWidth; foto.height = i.naturalHeight;

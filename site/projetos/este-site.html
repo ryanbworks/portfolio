@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Este site, por Ryan Barreto</title>
+<meta name="description" content="Como este portfólio foi feito: uma onda em Canvas, animações na rolagem e nenhuma biblioteca.">
+<link rel="canonical" href="https://ryanbarreto.dev/projetos/este-site.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Este site, por Ryan Barreto">
+<meta property="og:description" content="Como este portfólio foi feito: uma onda em Canvas, animações na rolagem e nenhuma biblioteca.">
+<meta property="og:url" content="https://ryanbarreto.dev/projetos/este-site.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/constela-painel.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=18">
+<script src="../onda.js?v=18" defer></script>
+<script src="../projeto.js?v=18" defer></script>
+</head>
+<body class="site">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <nav aria-label="Principal">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-site"><span aria-hidden="true">←</span> Todos os projetos</a>
+  <h1>Este site</h1>
+  <div class="caso-resumo">
+    <p>Um portfólio que começa pelo que o suporte me ensinou: primeiro ouvir o problema, depois programar.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/portfolio">Ver o código</a><a class="botao" href="#funciona">Como funciona</a></div>
+  </div>
+</section>
+<div class="caso-capa">
+  <div class="demo">
+    <canvas class="onda" data-controle="ruido" data-altura="1.4" aria-hidden="true"></canvas>
+    <label for="ruido">Tudo certo <input id="ruido" type="range" min="0" max="100" value="35" aria-label="Agitação da onda"> Deu erro</label>
+  </div>
+  <p class="legenda">Arraste o controle para mudar a onda. O mouse também mexe com ela.</p>
+</div>
+<dl class="ficha">
+    <div><dt>Feito com</dt><dd>HTML, CSS e JavaScript</dd></div>
+    <div><dt>Bibliotecas</dt><dd>Nenhuma</dd></div>
+    <div><dt>Hospedagem</dt><dd>nginx em um container do meu homelab, com Cloudflare Tunnel</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>A ideia</h2>
+    <div class="corpo">
+      <p class="grande">Meu trabalho começa com alguém contando, por telefone, que algo parou de funcionar. A onda representa essa conversa.</p>
+      <p>Na abertura ela chega agitada e vermelha. Quando aparece a frase “Isso muda o jeito de programar”, ela se acalma e ganha as outras cores.</p>
+    </div>
+  </section>
+  <section class="secao" id="funciona">
+    <h2>Como a onda funciona</h2>
+    <div class="corpo">
+      <ol class="passos livre">
+        <li><h3>Um feixe de linhas</h3><p>São 60 linhas no computador e 34 no celular, cada uma um pouco deslocada da anterior.</p></li>
+        <li><h3>Senos somados</h3><p>Duas ondas lentas dão o movimento de base. Outras duas, mais rápidas, formam o ruído.</p></li>
+        <li class="chave"><h3>Um número controla tudo</h3><p>O ruído vai de 0 a 1 e muda a forma e a cor ao mesmo tempo. É o que o controle acima ajusta.</p></li>
+        <li><h3>Só trabalha quando aparece</h3><p>Fora da tela ou com a aba escondida, a animação para e deixa de gastar processamento.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Decisões</h2>
+    <div class="corpo">
+      <h3>Cada projeto tem a sua cor</h3>
+      <p>O azul do Constela, o verde do MiniCorp e o roxo do Eternal Launcher vêm das próprias telas dos projetos.</p>
+      <h3>Sem bibliotecas</h3>
+      <p>A rolagem, a onda e as entradas cabem em um arquivo pequeno. Não há etapa de build nem dependências para atualizar.</p>
+      <h3>O conteúdo não depende da animação</h3>
+      <p>Sem JavaScript, todos os textos e imagens continuam visíveis. Para quem pede menos movimento no sistema, tudo fica parado.</p>
+    </div>
+  </section>
+</div>
+<a class="proximo constela" href="constela.html"><span>Próximo projeto</span><strong>Constela</strong><img src="../img/constela-mapa.jpg" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

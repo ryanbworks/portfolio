@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab, por Ryan Barreto</title>
+<meta name="description" content="Estudo de caso do homelab: servidor Proxmox com redes separadas por VLAN, firewall, monitoramento e backup.">
+<link rel="canonical" href="https://ryanbarreto.dev/projetos/homelab.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Homelab, por Ryan Barreto">
+<meta property="og:description" content="Estudo de caso do homelab: servidor Proxmox com redes separadas por VLAN, firewall, monitoramento e backup.">
+<meta property="og:url" content="https://ryanbarreto.dev/projetos/homelab.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/homelab-mapa.png?v=2">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=18">
+<script src="../onda.js?v=18" defer></script>
+<script src="../projeto.js?v=18" defer></script>
+</head>
+<body class="homelab">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <nav aria-label="Principal">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-homelab"><span aria-hidden="true">←</span> Todos os projetos</a>
+  <h1>Homelab</h1>
+  <div class="caso-resumo">
+    <p>O servidor que mantenho em casa com Proxmox. São 22 máquinas e cinco redes, separadas por um firewall.</p>
+    <div class="acoes"><a class="botao cheio" href="#funciona">Testar o firewall</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../img/homelab-mapa.png?v=2" width="2560" height="1200" alt="Mapa do homelab: o Proxmox liga a casa e a internet às redes de infra, jogos, dev, mídia e laboratório">
+  <figcaption class="legenda">Mapa simplificado, com os principais serviços de cada rede.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Virtualização</dt><dd>Proxmox VE, 19 containers LXC, 3 máquinas virtuais</dd></div>
+    <div><dt>Rede</dt><dd>VLANs, nftables, Tailscale</dd></div>
+    <div><dt>Operação</dt><dd>Zabbix, Docker, backup agendado</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>Para que serve</h2>
+    <div class="corpo">
+      <p class="grande">Escrever o programa é uma parte. Manter no ar é outra, e é aqui que eu aprendo essa.</p>
+      <p>Este site, o MiniCorp e o SearchJob rodam neste servidor, ao lado de servidores de jogos, mídia e uma IA local. Quando algo para, sou eu que descubro o motivo.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>Quem pode falar com quem</h2>
+    <div class="corpo">
+      <p>Todo o tráfego entre as redes passa pelo Proxmox. Escolha uma conexão e veja qual regra decide.</p>
+      <div class="palco" data-demo="homelab" data-nota="Simulação simplificada das regras que uso no servidor."></div>
+      <ol class="passos livre">
+        <li><h3>Vem da minha casa ou do Tailscale?</h3><p>Passa. São os aparelhos que eu uso para administrar e acessar os serviços.</p></li>
+        <li><h3>É um aviso para o Zabbix?</h3><p>Passa, mas só na porta do monitoramento.</p></li>
+        <li><h3>Vai para outra rede interna?</h3><p>Bloqueado. Um servidor de jogos não precisa enxergar os meus computadores.</p></li>
+        <li><h3>Vai para a internet?</h3><p>Passa. As máquinas ainda precisam baixar atualizações.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Decisões</h2>
+    <div class="corpo">
+      <h3>Uma rede para cada finalidade</h3>
+      <p>Infra, jogos, mídia, desenvolvimento e laboratório ficam em VLANs diferentes. Se uma máquina for invadida, o firewall dificulta chegar às outras.</p>
+      <h3>Container primeiro, máquina virtual quando precisa</h3>
+      <p>Containers gastam menos memória, então são a maioria. O domínio do MiniCorp e o Windows 11 ficam em máquinas virtuais.</p>
+      <h3>Nem tudo ligado ao mesmo tempo</h3>
+      <p>O processador tem 36 threads, mas a memória é de 16 GB. Ligo os serviços mais pesados, como a IA local, quando vou usar.</p>
+      <h3>Backup em outro disco</h3>
+      <p>A cópia é agendada para toda noite e guarda versões diárias, semanais e uma mensal. O disco do backup é separado dos discos onde as máquinas rodam.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Limites e próximos passos</h2>
+    <div class="corpo">
+      <p class="grande">É um servidor só. Se ele parar, tudo para junto.</p>
+      <ul class="pontos">
+        <li>Guardar uma cópia do backup fora de casa</li>
+        <li>Refazer o backup perdido quando o servidor estava desligado na hora marcada</li>
+        <li>Aumentar a memória</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<a class="proximo site" href="este-site.html"><span>Próximo projeto</span><strong>Este site</strong></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCorp, by Ryan Barreto</title>
+<meta name="description" content="MiniCorp case study: an Active Directory domain with Samba, an ASP.NET Core panel and servers built with Ansible.">
+<link rel="canonical" href="https://ryanbarreto.dev/en/projects/minicorp.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ryanbarreto.dev/projetos/minicorp.html">
+<link rel="alternate" hreflang="en" href="https://ryanbarreto.dev/en/projects/minicorp.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MiniCorp, by Ryan Barreto">
+<meta property="og:description" content="MiniCorp case study: an Active Directory domain with Samba, an ASP.NET Core panel and servers built with Ansible.">
+<meta property="og:url" content="https://ryanbarreto.dev/en/projects/minicorp.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/minicorp-painel-escuro.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=19">
+<script src="../../onda.js?v=19" defer></script>
+<script src="../../textos-en.js?v=19" defer></script>
+<script src="../../projeto.js?v=19" defer></script>
+</head>
+<body class="minicorp">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+  <nav aria-label="Main">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projects</a></li>
+      <li><a href="../index.html#sobre">About</a></li>
+      <li><a href="#contato">Contact</a></li>
+      <li><a href="../../projetos/minicorp.html" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-minicorp"><span aria-hidden="true">←</span> All projects</a>
+  <h1>MiniCorp</h1>
+  <div class="caso-resumo">
+    <p>A fictional company's lab: I add someone in the panel, and they can sign in to Windows with the right folders.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/minicorp-ad">View the code</a><a class="botao" href="#funciona">Try it here</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../../img/minicorp-painel-escuro.png" width="2240" height="1400" alt="Employee list with department, job title, personal folder usage and status">
+  <figcaption class="legenda">The panel in demo mode, in Portuguese, with colors darkened for this page. The company and people are fictional.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Panel</dt><dd>C#, ASP.NET Core, LDAPS, xUnit</dd></div>
+    <div><dt>Domain</dt><dd>Samba AD, DNS, Kerberos, GPO</dd></div>
+    <div><dt>Infra</dt><dd>Proxmox, Ansible, isolated VLAN</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>The problem</h2>
+    <div class="corpo">
+      <p class="grande">Every day I sign in to my work computer with a network account. I knew the theory behind it, but I had never built one.</p>
+      <p>I decided to build the whole path on my home server, including the panel a support person would use to manage accounts.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>From first day to lockout</h2>
+    <div class="corpo">
+      <p>Add Ana, sign in to Windows with her account, then disable her access.</p>
+      <div class="palco" data-demo="minicorp"></div>
+      <ol class="passos livre">
+        <li><h3>Account created in the panel</h3><p>The panel creates the domain account over LDAPS and shows the temporary password only once.</p></li>
+        <li><h3>First sign-in on Windows 11</h3><p>The person signs in with the new account and has to change the password.</p></li>
+        <li><h3>The folders are already there</h3><p>The personal folder shows up as U:, with a 2 GB quota. The department folder is S:, and HR can't open Finance's.</p></li>
+        <li class="chave"><h3>Account disabled, sign-in refused</h3><p>Disable it in the panel, and Windows refuses new sign-ins.</p></li>
+      </ol>
+    </div>
+  </section>
+  <div class="par">
+    <figure><img src="../../img/minicorp-windows-escuro.jpg?v=2" width="1280" height="800" loading="lazy" alt="Windows File Explorer with the U: and S: drives"><figcaption class="legenda">The U: and S: drives on an HR employee's Windows, also with darkened colors.</figcaption></figure>
+    <figure><img src="../../img/minicorp-desativada.jpg" width="1280" height="800" loading="lazy" alt="Windows says the account has been disabled"><figcaption class="legenda">Windows after the account is disabled in the panel.</figcaption></figure>
+  </div>
+  <section class="secao">
+    <h2>Decisions</h2>
+    <div class="corpo">
+      <h3>The panel only reaches what it needs</h3>
+      <p>The service account only has permission over the employees unit, and only on the attributes it needs. If the panel is compromised, that account can't change administrators.</p>
+      <h3>Samba instead of Windows Server</h3>
+      <p>It needs no server license and uses little memory. In exchange, it doesn't offer everything Windows Server does.</p>
+      <h3>Servers that can be rebuilt</h3>
+      <p>Proxmox scripts and Ansible rebuild the servers from scratch. Secrets are generated during installation and never go into Git.</p>
+      <h3>You can try it without a domain</h3>
+      <p>Demo mode uses in-memory data. Anyone who downloads the code can open the panel with one command.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Limits and next steps</h2>
+    <div class="corpo">
+      <p class="grande">There is a single domain controller. If it stops, new sign-ins stop.</p>
+      <ul class="pontos">
+        <li>Add a second domain controller</li>
+        <li>Monitor it with Zabbix</li>
+        <li>Test restoring the backup regularly</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<a class="proximo launcher" href="eternal-launcher.html"><span>Next project</span><strong>Eternal Launcher</strong><img src="../../img/launcher-inicio.jpg" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife, Brazil</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

@@ -372,3 +372,7 @@ main > .ficha dd { margin-top: 4px; font-size: 1.125rem; }
   .topo { font-size: 1rem; }
   .topo nav, .topo ul { gap: 12px; }
 }
+@media (max-width: 374px) {
+  .topo { font-size: .875rem; }
+  .topo nav, .topo ul { gap: 10px; }
+}

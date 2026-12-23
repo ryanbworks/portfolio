@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constela, by Ryan Barreto</title>
+<meta name="description" content="Constela case study: a second brain with local AI, where the server validates every action from the model.">
+<link rel="canonical" href="https://ryanbarreto.dev/en/projects/constela.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ryanbarreto.dev/projetos/constela.html">
+<link rel="alternate" hreflang="en" href="https://ryanbarreto.dev/en/projects/constela.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Constela, by Ryan Barreto">
+<meta property="og:description" content="Constela case study: a second brain with local AI, where the server validates every action from the model.">
+<meta property="og:url" content="https://ryanbarreto.dev/en/projects/constela.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/constela-painel.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=19">
+<script src="../../onda.js?v=19" defer></script>
+<script src="../../textos-en.js?v=19" defer></script>
+<script src="../../projeto.js?v=19" defer></script>
+</head>
+<body class="constela">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+  <nav aria-label="Main">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projects</a></li>
+      <li><a href="../index.html#sobre">About</a></li>
+      <li><a href="#contato">Contact</a></li>
+      <li><a href="../../projetos/constela.html" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-constela"><span aria-hidden="true">←</span> All projects</a>
+  <h1>Constela</h1>
+  <div class="caso-resumo">
+    <p>A second brain for people, notes, journal and studies, where you talk to an AI that never leaves the computer.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/Constela">View the code</a><a class="botao" href="#funciona">Try it here</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../../img/constela-painel.jpg" width="1800" height="1125" alt="Constela dashboard with today's tasks, recent memories and the map of people">
+  <figcaption class="legenda">The daily dashboard, in Portuguese. The people are fictional, and the AI was off in this capture.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, SQLite</dd></div>
+    <div><dt>Frontend</dt><dd>React, TypeScript, Vite, Tailwind</dd></div>
+    <div><dt>AI</dt><dd>Ollama with Qwen 4B, on the CPU</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>The problem</h2>
+    <div class="corpo">
+      <p class="grande">I wanted to record what I know about people, like tastes, birthdays and stories, just by writing a sentence. But this is the kind of data I don't want to send to the cloud.</p>
+      <p>Running the AI at home solves privacy and creates another problem: a 4B model, small enough for the CPU, makes mistakes and makes things up.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>The model suggests, the server decides</h2>
+    <div class="corpo">
+      <p>Pick a situation and follow each step.</p>
+      <div class="palco" data-demo="constela"></div>
+      <ol class="passos livre">
+        <li><h3>The model reads the intent</h3><p>It returns a structured action. It never writes to the database.</p></li>
+        <li class="chave"><h3>The server checks</h3><p>A name that isn't in the message is discarded. If there are two Marinas, the app asks which one.</p></li>
+        <li><h3>The information is saved</h3><p>The confirmation in the chat comes from the server, after saving.</p></li>
+        <li><h3>Contradictions go to review</h3><p>If new data disagrees with old data, both wait on a screen for me to choose.</p></li>
+      </ol>
+    </div>
+  </section>
+  <div class="par celular">
+    <figure><img src="../../img/constela-estudos.jpg" width="1600" height="1000" loading="lazy" alt="Study screen with weekly goals, a timer and flashcards"><figcaption class="legenda">Studies, with a weekly goal, a timer and spaced-repetition flashcards.</figcaption></figure>
+    <figure><img src="../../img/constela-celular.jpg" width="780" height="1688" loading="lazy" alt="Constela dashboard on a phone"><figcaption class="legenda">The same dashboard on a phone.</figcaption></figure>
+  </div>
+  <section class="secao">
+    <h2>Decisions</h2>
+    <div class="corpo">
+      <h3>Dates are calculated on the server</h3>
+      <p>The model doesn't work out “yesterday” or “tomorrow”. That's a job for ordinary code, which is predictable and can be tested.</p>
+      <h3>Memory is data, not instructions</h3>
+      <p>Saved text reaches the model in an isolated block, so that a note can't pass itself off as a command.</p>
+      <h3>Answers cite their source</h3>
+      <p>The chat shows which record each piece of information came from, so it can be checked.</p>
+      <h3>The app works without the AI</h3>
+      <p>Ollama is optional. Without it, only the AI features are turned off.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>The result</h2>
+    <div class="corpo">
+      <p class="grande">The backend has almost 300 tests, with a temporary database and a simulated Ollama. They run without the AI installed.</p>
+      <p>The limit is speed: on the CPU, interpreting a message can take from a few seconds to a few minutes. That's why the answer appears gradually, with the elapsed time and a stop button.</p>
+    </div>
+  </section>
+</div>
+<a class="proximo minicorp" href="minicorp.html"><span>Next project</span><strong>MiniCorp</strong><img src="../../img/minicorp-painel-escuro.png" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife, Brazil</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

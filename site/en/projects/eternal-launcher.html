@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal Launcher, by Ryan Barreto</title>
+<meta name="description" content="Eternal Launcher case study: a native Windows app in C++20 and Win32, with signed updates and automatic rollback.">
+<link rel="canonical" href="https://ryanbarreto.dev/en/projects/eternal-launcher.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ryanbarreto.dev/projetos/eternal-launcher.html">
+<link rel="alternate" hreflang="en" href="https://ryanbarreto.dev/en/projects/eternal-launcher.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Eternal Launcher, by Ryan Barreto">
+<meta property="og:description" content="Eternal Launcher case study: a native Windows app in C++20 and Win32, with signed updates and automatic rollback.">
+<meta property="og:url" content="https://ryanbarreto.dev/en/projects/eternal-launcher.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/launcher-inicio.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=19">
+<script src="../../onda.js?v=19" defer></script>
+<script src="../../textos-en.js?v=19" defer></script>
+<script src="../../projeto.js?v=19" defer></script>
+</head>
+<body class="launcher">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+  <nav aria-label="Main">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projects</a></li>
+      <li><a href="../index.html#sobre">About</a></li>
+      <li><a href="#contato">Contact</a></li>
+      <li><a href="../../projetos/eternal-launcher.html" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-launcher"><span aria-hidden="true">←</span> All projects</a>
+  <h1>Eternal Launcher</h1>
+  <div class="caso-resumo">
+    <p>A Minecraft launcher for Windows in a single executable, with no framework and no embedded browser.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/native-game-launcher">View the code</a><a class="botao" href="#funciona">Try it here</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../../img/launcher-inicio.jpg" width="1280" height="800" alt="Home screen with news, a player ranking and the Play button">
+  <figcaption class="legenda">The home screen, in Portuguese, drawn by the program itself with sample data.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Language</dt><dd>C++20, about 12,000 lines</dd></div>
+    <div><dt>Interface</dt><dd>Win32 and GDI+, drawn from scratch</dd></div>
+    <div><dt>Delivery</dt><dd>CMake, CTest, GitHub Actions</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>The problem</h2>
+    <div class="corpo">
+      <p class="grande">Joining a modded server means installing the right versions of Java, Minecraft, Forge and every mod. One mistake at any step, and the game won't open.</p>
+      <p>The launcher turns that into one button. It sets up Java, downloads files from official sources, syncs the mods and starts the game.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>An update that knows how to go back</h2>
+    <div class="corpo">
+      <p>A program that replaces itself can break itself. That's why the swap happens in steps. Try it with a faulty version.</p>
+      <div class="palco" data-demo="launcher"></div>
+      <ol class="passos livre">
+        <li><h3>Checks the signature</h3><p>The new version is verified with RSA-PSS and SHA-256 against a public key built into the executable.</p></li>
+        <li><h3>Swaps and keeps a copy</h3><p>A helper waits for the program to close, validates the download again and replaces the file.</p></li>
+        <li><h3>Waits for a sign of life</h3><p>The new version has 30 seconds to confirm that its window opened.</p></li>
+        <li class="chave"><h3>No sign, roll back</h3><p>The copy goes back into place and the previous version reopens.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Decisions</h2>
+    <div class="corpo">
+      <h3>Draw the interface, keep the Windows controls</h3>
+      <p>The look is custom, but the buttons are native controls. Tab, Enter, focus and the reduced-motion setting all keep working.</p>
+      <h3>No half-finished files</h3>
+      <p>Each download goes to a temporary file and only gets its final name after being checked. Canceling doesn't lose what was already verified.</p>
+      <h3>Screens kept apart from network and disk</h3>
+      <p>Screens only draw the data they receive. That lets the tests run through a whole installation using simulated services.</p>
+      <figure class="livre"><img src="../../img/launcher-instalacao.jpg" width="1280" height="800" loading="lazy" alt="Installation screen with download progress"><figcaption class="legenda">Installation progress, with sample data.</figcaption></figure>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>The result</h2>
+    <div class="corpo">
+      <p class="grande">Every push to GitHub builds and tests the project. A separate workflow signs the release and checks the download before announcing the update.</p>
+      <p>I didn't use third-party C++ libraries. JSON parsing and ZIP extraction are part of the project, which took more work and taught me what those libraries solve.</p>
+    </div>
+  </section>
+</div>
+<a class="proximo homelab" href="homelab.html"><span>Next project</span><strong>Homelab</strong><img src="../../img/homelab-mapa-en.png" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife, Brazil</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

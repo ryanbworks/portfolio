@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This site, by Ryan Barreto</title>
+<meta name="description" content="How this portfolio was made: a Canvas wave, scroll animations and no libraries.">
+<link rel="canonical" href="https://ryanbarreto.dev/en/projects/this-site.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ryanbarreto.dev/projetos/este-site.html">
+<link rel="alternate" hreflang="en" href="https://ryanbarreto.dev/en/projects/this-site.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="This site, by Ryan Barreto">
+<meta property="og:description" content="How this portfolio was made: a Canvas wave, scroll animations and no libraries.">
+<meta property="og:url" content="https://ryanbarreto.dev/en/projects/this-site.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/constela-painel.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=19">
+<script src="../../onda.js?v=19" defer></script>
+<script src="../../textos-en.js?v=19" defer></script>
+<script src="../../projeto.js?v=19" defer></script>
+</head>
+<body class="site">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+  <nav aria-label="Main">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projects</a></li>
+      <li><a href="../index.html#sobre">About</a></li>
+      <li><a href="#contato">Contact</a></li>
+      <li><a href="../../projetos/este-site.html" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-site"><span aria-hidden="true">←</span> All projects</a>
+  <h1>This site</h1>
+  <div class="caso-resumo">
+    <p>A portfolio that starts with what support taught me: listen to the problem first, then write code.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/portfolio">View the code</a><a class="botao" href="#funciona">How it works</a></div>
+  </div>
+</section>
+<div class="caso-capa">
+  <div class="demo">
+    <canvas class="onda" data-controle="ruido" data-altura="1.4" aria-hidden="true"></canvas>
+    <label for="ruido">All good <input id="ruido" type="range" min="0" max="100" value="35" aria-label="Wave roughness"> Error</label>
+  </div>
+  <p class="legenda">Drag the slider to change the wave. The mouse moves it too.</p>
+</div>
+<dl class="ficha">
+    <div><dt>Built with</dt><dd>HTML, CSS and JavaScript</dd></div>
+    <div><dt>Libraries</dt><dd>None</dd></div>
+    <div><dt>Hosting</dt><dd>nginx in a container on my homelab, with Cloudflare Tunnel</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>The idea</h2>
+    <div class="corpo">
+      <p class="grande">My work starts with someone telling me, over the phone, that something stopped working. The wave represents that conversation.</p>
+      <p>In the opening it arrives rough and red. When the line “It changes how I write code” appears, it settles down and gains its other colors.</p>
+    </div>
+  </section>
+  <section class="secao" id="funciona">
+    <h2>How the wave works</h2>
+    <div class="corpo">
+      <ol class="passos livre">
+        <li><h3>A bundle of lines</h3><p>There are 60 lines on a computer and 34 on a phone, each slightly offset from the last.</p></li>
+        <li><h3>Sines added together</h3><p>Two slow waves give the base movement. Two faster ones form the noise.</p></li>
+        <li class="chave"><h3>One number controls everything</h3><p>The noise goes from 0 to 1 and changes shape and color at once. That's what the slider above adjusts.</p></li>
+        <li><h3>It only works when visible</h3><p>Off screen or in a hidden tab, the animation stops and uses no processing.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Decisions</h2>
+    <div class="corpo">
+      <h3>Each project has its own color</h3>
+      <p>Constela's blue, MiniCorp's green and Eternal Launcher's purple come from the projects' own screens.</p>
+      <h3>No libraries</h3>
+      <p>Scrolling, the wave and the entrances fit in one small file. There is no build step and no dependencies to update.</p>
+      <h3>The content doesn't depend on the animation</h3>
+      <p>Without JavaScript, all text and images stay visible. For anyone who asks their system for less motion, everything stays still.</p>
+    </div>
+  </section>
+</div>
+<a class="proximo constela" href="constela.html"><span>Next project</span><strong>Constela</strong><img src="../../img/constela-mapa.jpg" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife, Brazil</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

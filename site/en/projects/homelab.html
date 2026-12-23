@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab, by Ryan Barreto</title>
+<meta name="description" content="Homelab case study: a Proxmox server with networks separated by VLAN, a firewall, monitoring and backups.">
+<link rel="canonical" href="https://ryanbarreto.dev/en/projects/homelab.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ryanbarreto.dev/projetos/homelab.html">
+<link rel="alternate" hreflang="en" href="https://ryanbarreto.dev/en/projects/homelab.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Homelab, by Ryan Barreto">
+<meta property="og:description" content="Homelab case study: a Proxmox server with networks separated by VLAN, a firewall, monitoring and backups.">
+<meta property="og:url" content="https://ryanbarreto.dev/en/projects/homelab.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/homelab-mapa-en.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=19">
+<script src="../../onda.js?v=19" defer></script>
+<script src="../../textos-en.js?v=19" defer></script>
+<script src="../../projeto.js?v=19" defer></script>
+</head>
+<body class="homelab">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+  <nav aria-label="Main">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projects</a></li>
+      <li><a href="../index.html#sobre">About</a></li>
+      <li><a href="#contato">Contact</a></li>
+      <li><a href="../../projetos/homelab.html" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-homelab"><span aria-hidden="true">←</span> All projects</a>
+  <h1>Homelab</h1>
+  <div class="caso-resumo">
+    <p>The Proxmox server I run at home: 22 machines and five networks, separated by a firewall.</p>
+    <div class="acoes"><a class="botao cheio" href="#funciona">Try the firewall</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../../img/homelab-mapa-en.png" width="2560" height="1200" alt="Homelab map: Proxmox connects my home and the internet to the infra, games, dev, media and lab networks">
+  <figcaption class="legenda">Simplified map, with the main services on each network.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Virtualization</dt><dd>Proxmox VE, 19 LXC containers, 3 virtual machines</dd></div>
+    <div><dt>Network</dt><dd>VLANs, nftables, Tailscale</dd></div>
+    <div><dt>Operations</dt><dd>Zabbix, Docker, scheduled backups</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>What it's for</h2>
+    <div class="corpo">
+      <p class="grande">Writing the program is one part. Keeping it running is another, and this is where I learn that.</p>
+      <p>This site, MiniCorp and SearchJob run on this server, next to game servers, media and a local AI. When something stops, I'm the one who finds out why.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>Who can talk to whom</h2>
+    <div class="corpo">
+      <p>All traffic between networks goes through Proxmox. Pick a connection and see which rule decides.</p>
+      <div class="palco" data-demo="homelab" data-nota="Simplified simulation of the rules I use on the server."></div>
+      <ol class="passos livre">
+        <li><h3>Is it from my home or Tailscale?</h3><p>Allowed. These are the devices I use to manage and access the services.</p></li>
+        <li><h3>Is it a report to Zabbix?</h3><p>Allowed, but only on the monitoring port.</p></li>
+        <li><h3>Is it going to another internal network?</h3><p>Blocked. A game server doesn't need to see my computers.</p></li>
+        <li><h3>Is it going to the internet?</h3><p>Allowed. The machines still need to download updates.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Decisions</h2>
+    <div class="corpo">
+      <h3>One network for each purpose</h3>
+      <p>Infra, games, media, development and lab live on different VLANs. If one machine is compromised, the firewall makes it harder to reach the others.</p>
+      <h3>Containers first, virtual machines when needed</h3>
+      <p>Containers use less memory, so most machines are containers. MiniCorp's domain and Windows 11 run on virtual machines.</p>
+      <h3>Not everything on at once</h3>
+      <p>The processor has 36 threads, but there are only 16 GB of memory. I start the heavier services, like the local AI, when I'm going to use them.</p>
+      <h3>Backups on another disk</h3>
+      <p>Backups are scheduled every night and keep daily, weekly and one monthly version. The backup disk is separate from the disks the machines run on.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Limits and next steps</h2>
+    <div class="corpo">
+      <p class="grande">It's a single server. If it stops, everything stops with it.</p>
+      <ul class="pontos">
+        <li>Keep a copy of the backup away from home</li>
+        <li>Redo a missed backup when the server was off at the scheduled time</li>
+        <li>Add more memory</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<a class="proximo site" href="this-site.html"><span>Next project</span><strong>This site</strong></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife, Brazil</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

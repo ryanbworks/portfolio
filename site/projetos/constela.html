@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constela, por Ryan Barreto</title>
+<meta name="description" content="Estudo de caso do Constela: um segundo cérebro com IA local em que o servidor valida cada ação do modelo.">
+<link rel="canonical" href="https://ryanbarreto.dev/projetos/constela.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Constela, por Ryan Barreto">
+<meta property="og:description" content="Estudo de caso do Constela: um segundo cérebro com IA local em que o servidor valida cada ação do modelo.">
+<meta property="og:url" content="https://ryanbarreto.dev/projetos/constela.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/constela-painel.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=18">
+<script src="../onda.js?v=18" defer></script>
+<script src="../projeto.js?v=18" defer></script>
+</head>
+<body class="constela">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <nav aria-label="Principal">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-constela"><span aria-hidden="true">←</span> Todos os projetos</a>
+  <h1>Constela</h1>
+  <div class="caso-resumo">
+    <p>Um segundo cérebro para guardar pessoas, notas, diário e estudos, conversando com uma IA que não sai do computador.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/Constela">Ver o código</a><a class="botao" href="#funciona">Testar aqui</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../img/constela-painel.jpg" width="1800" height="1125" alt="Painel do Constela com as tarefas do dia, memórias recentes e o mapa de pessoas">
+  <figcaption class="legenda">Painel do dia. As pessoas são fictícias, e a IA estava desligada na captura.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, SQLite</dd></div>
+    <div><dt>Frontend</dt><dd>React, TypeScript, Vite, Tailwind</dd></div>
+    <div><dt>IA</dt><dd>Ollama com Qwen 4B, na CPU</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>O problema</h2>
+    <div class="corpo">
+      <p class="grande">Eu queria registrar o que sei sobre as pessoas, como gostos, aniversários e histórias, só escrevendo uma frase. Mas esse é o tipo de dado que não quero mandar para a nuvem.</p>
+      <p>Rodar a IA em casa resolve a privacidade e cria outra dificuldade: um modelo de 4B, pequeno o bastante para a CPU, erra e inventa.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>O modelo sugere, o servidor decide</h2>
+    <div class="corpo">
+      <p>Escolha uma situação e acompanhe cada etapa.</p>
+      <div class="palco" data-demo="constela"></div>
+      <ol class="passos livre">
+        <li><h3>O modelo entende a intenção</h3><p>Ele devolve uma ação estruturada. Nunca escreve no banco.</p></li>
+        <li class="chave"><h3>O servidor confere</h3><p>Um nome que não está na mensagem é descartado. Se houver duas Marinas, o app pergunta qual.</p></li>
+        <li><h3>A informação é gravada</h3><p>A confirmação que aparece no chat vem do servidor, depois de salvar.</p></li>
+        <li><h3>Contradições vão para revisão</h3><p>Se o dado novo discorda de um antigo, os dois ficam numa tela para eu escolher.</p></li>
+      </ol>
+    </div>
+  </section>
+  <div class="par celular">
+    <figure><img src="../img/constela-estudos.jpg" width="1600" height="1000" loading="lazy" alt="Tela de estudos com metas semanais, timer e flashcards"><figcaption class="legenda">Estudos, com meta semanal, timer e flashcards de repetição espaçada.</figcaption></figure>
+    <figure><img src="../img/constela-celular.jpg" width="780" height="1688" loading="lazy" alt="Painel do Constela no celular"><figcaption class="legenda">O mesmo painel no celular.</figcaption></figure>
+  </div>
+  <section class="secao">
+    <h2>Decisões</h2>
+    <div class="corpo">
+      <h3>Datas são calculadas no servidor</h3>
+      <p>O modelo não faz conta com “ontem” ou “amanhã”. Isso é trabalho para código comum, que acerta sempre e pode ser testado.</p>
+      <h3>Memória é dado, não instrução</h3>
+      <p>O texto salvo chega ao modelo em um bloco isolado, para que uma anotação não consiga se passar por uma ordem.</p>
+      <h3>Respostas citam a origem</h3>
+      <p>O chat mostra de qual registro tirou cada informação, então dá para conferir.</p>
+      <h3>O app funciona sem a IA</h3>
+      <p>O Ollama é opcional. Sem ele, só as funções de IA ficam desligadas.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Como ficou</h2>
+    <div class="corpo">
+      <p class="grande">São quase 300 testes no backend, com banco temporário e um Ollama simulado. Eles rodam sem precisar da IA instalada.</p>
+      <p>A limitação é a velocidade: na CPU, uma interpretação pode levar de alguns segundos a alguns minutos. Por isso a resposta aparece aos poucos, com o tempo decorrido e um botão para parar.</p>
+    </div>
+  </section>
+</div>
+<a class="proximo minicorp" href="minicorp.html"><span>Próximo projeto</span><strong>MiniCorp</strong><img src="../img/minicorp-painel-escuro.png" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

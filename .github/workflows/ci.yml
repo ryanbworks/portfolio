@@ -22,6 +22,7 @@ jobs:
         run: |
           node --check site/onda.js
           node --check site/projeto.js
+          node --check site/textos-en.js
 
       - name: Configuração do nginx e páginas
         run: |

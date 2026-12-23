@@ -12,6 +12,7 @@ Código do meu portfólio, em [ryanbarreto.dev](https://ryanbarreto.dev). Feito 
 - **Páginas dos projetos:** cada uma tem uma simulação para testar a ideia principal, como a validação da IA no Constela ou as regras de firewall do homelab.
 - **Acessibilidade:** os textos aparecem mesmo sem JavaScript, e quem pede menos movimento no sistema vê o site parado.
 - **Celular:** layout próprio, com imagens que podem ser ampliadas.
+- **Dois idiomas:** português na raiz e inglês em `/en/`, com as mesmas simulações.
 
 ## Estrutura
 
@@ -19,9 +20,11 @@ Código do meu portfólio, em [ryanbarreto.dev](https://ryanbarreto.dev). Feito 
 | --- | --- |
 | `site/index.html` | Página inicial |
 | `site/projetos/` | Uma página por projeto |
+| `site/en/` | Versão em inglês |
 | `site/estilo.css` | Estilos e cores de cada projeto |
 | `site/onda.js` | Onda, rolagem e transições |
 | `site/projeto.js` | Simulações e ampliação de imagens |
+| `site/textos-en.js` | Textos das simulações em inglês |
 | `infra/` | Container, nginx e publicação |
 
 ## Rodar localmente
@@ -54,7 +57,7 @@ Para montar o seu, copie `infra/config.example.env` para `infra/config.env`, aju
 ./infra/publicar.sh          # a cada mudança
 ```
 
-Ao mudar `estilo.css`, `onda.js` ou `projeto.js`, aumente o número em `?v=` nas páginas para renovar o cache.
+Ao mudar um arquivo CSS ou JavaScript, aumente o número em `?v=` nas páginas para renovar o cache.
 
 ## Licença
 

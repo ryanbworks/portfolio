@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCorp, por Ryan Barreto</title>
+<meta name="description" content="Estudo de caso do MiniCorp: domínio Active Directory com Samba, painel em ASP.NET Core e servidores criados com Ansible.">
+<link rel="canonical" href="https://ryanbarreto.dev/projetos/minicorp.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="MiniCorp, por Ryan Barreto">
+<meta property="og:description" content="Estudo de caso do MiniCorp: domínio Active Directory com Samba, painel em ASP.NET Core e servidores criados com Ansible.">
+<meta property="og:url" content="https://ryanbarreto.dev/projetos/minicorp.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/minicorp-painel-escuro.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=18">
+<script src="../onda.js?v=18" defer></script>
+<script src="../projeto.js?v=18" defer></script>
+</head>
+<body class="minicorp">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <nav aria-label="Principal">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-minicorp"><span aria-hidden="true">←</span> Todos os projetos</a>
+  <h1>MiniCorp</h1>
+  <div class="caso-resumo">
+    <p>O laboratório de uma empresa fictícia: cadastro alguém no painel, e a pessoa já entra no Windows com as pastas certas.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/minicorp-ad">Ver o código</a><a class="botao" href="#funciona">Testar aqui</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../img/minicorp-painel-escuro.png" width="2240" height="1400" alt="Lista de funcionários com setor, cargo, uso da pasta pessoal e situação">
+  <figcaption class="legenda">Painel em modo demonstração, com as cores escurecidas para esta página. A empresa e as pessoas são fictícias.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Painel</dt><dd>C#, ASP.NET Core, LDAPS, xUnit</dd></div>
+    <div><dt>Domínio</dt><dd>Samba AD, DNS, Kerberos, GPO</dd></div>
+    <div><dt>Infra</dt><dd>Proxmox, Ansible, VLAN isolada</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>O problema</h2>
+    <div class="corpo">
+      <p class="grande">Todo dia eu entro no computador do trabalho com uma conta da rede. Conhecia a teoria por trás disso, mas nunca tinha montado uma.</p>
+      <p>Resolvi construir o caminho inteiro no servidor que tenho em casa, incluindo o painel que alguém do suporte usaria para cuidar das contas.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>Do cadastro ao bloqueio</h2>
+    <div class="corpo">
+      <p>Cadastre a Ana, entre no Windows com a conta dela e depois desative o acesso.</p>
+      <div class="palco" data-demo="minicorp"></div>
+      <ol class="passos livre">
+        <li><h3>Cadastro no painel</h3><p>O painel cria a conta no domínio por LDAPS e mostra a senha temporária uma única vez.</p></li>
+        <li><h3>Primeiro login no Windows 11</h3><p>A pessoa entra com a conta nova e precisa trocar a senha.</p></li>
+        <li><h3>As pastas já estão lá</h3><p>A pessoal aparece em U:, com cota de 2 GB. A do setor aparece em S:, e o RH não abre a do Financeiro.</p></li>
+        <li class="chave"><h3>Conta desativada, login recusado</h3><p>Basta desativar no painel para o Windows negar novos logins.</p></li>
+      </ol>
+    </div>
+  </section>
+  <div class="par">
+    <figure><img src="../img/minicorp-windows-escuro.jpg?v=2" width="1280" height="800" loading="lazy" alt="Explorador do Windows com as unidades U: e S:"><figcaption class="legenda">As unidades U: e S: no Windows de uma funcionária do RH, também com as cores escurecidas.</figcaption></figure>
+    <figure><img src="../img/minicorp-desativada.jpg" width="1280" height="800" loading="lazy" alt="Windows avisa que a conta foi desativada"><figcaption class="legenda">O Windows depois que a conta é desativada no painel.</figcaption></figure>
+  </div>
+  <section class="secao">
+    <h2>Decisões</h2>
+    <div class="corpo">
+      <h3>O painel só alcança o que precisa</h3>
+      <p>A conta de serviço tem permissão apenas na unidade dos funcionários e só nos atributos necessários. Se o painel for invadido, ela não altera administradores.</p>
+      <h3>Samba no lugar do Windows Server</h3>
+      <p>Não exige licença de servidor e usa pouca memória. Em troca, não oferece tudo o que o Windows Server tem.</p>
+      <h3>Servidores que podem ser refeitos</h3>
+      <p>Scripts do Proxmox e Ansible recriam os servidores do zero. Os segredos são gerados na instalação e não entram no Git.</p>
+      <h3>Dá para testar sem um domínio</h3>
+      <p>O modo demonstração usa dados em memória. Quem baixa o código abre o painel com um comando.</p>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Limites e próximos passos</h2>
+    <div class="corpo">
+      <p class="grande">Há um único controlador de domínio. Se ele parar, novos logins param.</p>
+      <ul class="pontos">
+        <li>Adicionar um segundo controlador de domínio</li>
+        <li>Monitorar com Zabbix</li>
+        <li>Testar periodicamente a restauração do backup</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<a class="proximo launcher" href="eternal-launcher.html"><span>Próximo projeto</span><strong>Eternal Launcher</strong><img src="../img/launcher-inicio.jpg" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

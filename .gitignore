@@ -1,0 +1,11 @@
+# Configuração local: nunca versionar
+infra/config.env
+.env
+*.key
+*.pem
+
+# Editor e sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

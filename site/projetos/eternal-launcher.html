@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal Launcher, por Ryan Barreto</title>
+<meta name="description" content="Estudo de caso do Eternal Launcher: aplicativo nativo para Windows em C++20 e Win32, com atualização assinada e reversão automática.">
+<link rel="canonical" href="https://ryanbarreto.dev/projetos/eternal-launcher.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Eternal Launcher, por Ryan Barreto">
+<meta property="og:description" content="Estudo de caso do Eternal Launcher: aplicativo nativo para Windows em C++20 e Win32, com atualização assinada e reversão automática.">
+<meta property="og:url" content="https://ryanbarreto.dev/projetos/eternal-launcher.html">
+<meta property="og:image" content="https://ryanbarreto.dev/img/launcher-inicio.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=18">
+<script src="../onda.js?v=18" defer></script>
+<script src="../projeto.js?v=18" defer></script>
+</head>
+<body class="launcher">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <nav aria-label="Principal">
+    <a class="marca" href="../index.html">Ryan Barreto</a>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="caso-topo">
+  <a class="voltar" href="../index.html#p-launcher"><span aria-hidden="true">←</span> Todos os projetos</a>
+  <h1>Eternal Launcher</h1>
+  <div class="caso-resumo">
+    <p>Um launcher de Minecraft para Windows em um único executável, sem framework e sem navegador embutido.</p>
+    <div class="acoes"><a class="botao cheio" href="https://github.com/ryanbworks/native-game-launcher">Ver o código</a><a class="botao" href="#funciona">Testar aqui</a></div>
+  </div>
+</section>
+<figure class="caso-capa">
+  <img src="../img/launcher-inicio.jpg" width="1280" height="800" alt="Tela inicial com novidades, ranking de jogadores e botão Jogar">
+  <figcaption class="legenda">Tela inicial, desenhada pelo próprio programa com dados ilustrativos.</figcaption>
+</figure>
+<dl class="ficha">
+    <div><dt>Linguagem</dt><dd>C++20, cerca de 12 mil linhas</dd></div>
+    <div><dt>Interface</dt><dd>Win32 e GDI+, desenhada do zero</dd></div>
+    <div><dt>Entrega</dt><dd>CMake, CTest, GitHub Actions</dd></div>
+  </dl>
+<div class="faixa">
+  <section class="secao">
+    <h2>O problema</h2>
+    <div class="corpo">
+      <p class="grande">Entrar em um servidor com mods exige instalar Java, Minecraft, Forge e cada mod na versão certa. Um erro em qualquer etapa, e o jogo não abre.</p>
+      <p>O launcher reduz isso a um botão. Ele prepara o Java, baixa os arquivos das fontes oficiais, sincroniza os mods e inicia o jogo.</p>
+    </div>
+  </section>
+  <section class="secao fluxo" id="funciona">
+    <h2>Uma atualização que sabe voltar atrás</h2>
+    <div class="corpo">
+      <p>Um programa que substitui a si mesmo pode se quebrar sozinho. Por isso a troca acontece em etapas. Teste com uma versão defeituosa.</p>
+      <div class="palco" data-demo="launcher"></div>
+      <ol class="passos livre">
+        <li><h3>Confere a assinatura</h3><p>A nova versão é verificada com RSA-PSS e SHA-256 contra uma chave pública embutida no executável.</p></li>
+        <li><h3>Troca e guarda uma cópia</h3><p>Um auxiliar espera o programa fechar, valida o download outra vez e substitui o arquivo.</p></li>
+        <li><h3>Espera um sinal de vida</h3><p>A versão nova tem 30 segundos para confirmar que abriu a janela.</p></li>
+        <li class="chave"><h3>Sem sinal, desfaz</h3><p>A cópia volta para o lugar e a versão anterior reabre.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Decisões</h2>
+    <div class="corpo">
+      <h3>Desenhar a interface, manter os controles do Windows</h3>
+      <p>O visual é próprio, mas os botões são controles nativos. Tab, Enter, foco e a opção de reduzir animações continuam funcionando.</p>
+      <h3>Nenhum arquivo pela metade</h3>
+      <p>Cada download vai para um arquivo temporário e só assume o nome final depois da conferência. Cancelar não perde o que já foi verificado.</p>
+      <h3>Tela separada de rede e disco</h3>
+      <p>As telas só desenham os dados que recebem. Assim, os testes percorrem uma instalação inteira usando serviços simulados.</p>
+      <figure class="livre"><img src="../img/launcher-instalacao.jpg" width="1280" height="800" loading="lazy" alt="Tela de instalação com progresso do download"><figcaption class="legenda">Progresso da instalação, com dados ilustrativos.</figcaption></figure>
+    </div>
+  </section>
+  <section class="secao">
+    <h2>Como ficou</h2>
+    <div class="corpo">
+      <p class="grande">Cada envio ao GitHub compila e testa o projeto. Um fluxo separado assina a versão e confere o download antes de anunciar a atualização.</p>
+      <p>Não usei bibliotecas C++ de terceiros. A leitura de JSON e a extração de ZIP fazem parte do projeto, o que deu mais trabalho e me ensinou o que essas bibliotecas resolvem.</p>
+    </div>
+  </section>
+</div>
+<a class="proximo homelab" href="homelab.html"><span>Próximo projeto</span><strong>Homelab</strong><img src="../img/homelab-mapa.png?v=2" alt="" loading="lazy"></a>
+</main>
+<footer class="rodape" id="contato">
+  <span>Ryan Barreto, Recife</span>
+  <span><a href="mailto:contato@ryanbarreto.dev">contato@ryanbarreto.dev</a></span>
+</footer>
+</body>
+</html>

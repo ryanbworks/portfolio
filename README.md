@@ -29,10 +29,12 @@ Código do meu portfólio, em [ryanbarreto.dev](https://ryanbarreto.dev). Feito 
 
 ## Rodar localmente
 
-Qualquer servidor de arquivos estáticos serve. Com Python:
+Com Docker, usando a mesma configuração de nginx do servidor. É ela que deixa os endereços sem `.html`.
 
 ```bash
-python -m http.server 8000 --directory site
+docker run --rm -p 8000:80 \
+  -v "$PWD/infra/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+  -v "$PWD/site:/var/www/portfolio:ro" nginx:1.26-alpine
 ```
 
 Depois, abra `http://localhost:8000`.

@@ -31,6 +31,7 @@ jobs:
             -v "$PWD/site:/var/www/portfolio:ro" nginx:1.26-alpine
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 -o /dev/null http://localhost:8080/
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/nao-existe)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost:8080/projetos/constela.html)" = "301 http://localhost:8080/projetos/constela"
 
       - name: Links e imagens internos
         run: |

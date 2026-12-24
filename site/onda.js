@@ -21,6 +21,7 @@ function criarOnda(tela) {
   let w = 0, h = 0, visivel = true, quadro = 0;
   let ruido = naAbertura && !parado ? 1 : 0, agito = 0;
   const area = tela.parentElement;
+  const home = area.classList.contains('inicio');
   const inicio = performance.now(), mouse = { x: 0, y: 0, f: 0, alvo: 0 };
 
   function medir() {
@@ -28,6 +29,12 @@ function criarOnda(tela) {
     w = tela.clientWidth; h = tela.clientHeight;
     // no celular a onda cabe entre os textos
     if (naAbertura) [centro, altura] = w < 700 ? [.56, .5] : [.6, 1];
+    // na inicial ela ocupa o espaço entre a apresentação e a frase
+    if (home) {
+      const de = area.querySelector('.apresentacao'), ate = area.querySelector('.dito').offsetTop, vao = ate - de.offsetTop - de.offsetHeight;
+      centro = (ate - vao / 2) / h;
+      altura = limitar(vao * 2 / h, .3, w < 700 ? .48 : .85);
+    }
     if (area.id === 'contato') [centro, altura] = w < 700 ? [.46, .6] : [.62, 1.2];
     tela.width = w * d; tela.height = h * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -38,7 +45,7 @@ function criarOnda(tela) {
     const t = agora / 1000, n = w < 700 ? 34 : 60, passo = Math.max(6, w / 170);
     // Na abertura o ruído dura a primeira frase e some quando a segunda aparece.
     const idade = (agora - inicio) / 1000;
-    const alvo = controle ? controle.value / 100 : naAbertura && idade < 1.1 && !parado ? 1 : 0;
+    const alvo = controle ? controle.value / 100 : naAbertura && idade < (home ? 2 : 1.1) && !parado ? 1 : 0;
     ruido = parado ? alvo : ruido + (alvo - ruido) * .035;
     agito *= .96;
     mouse.f += (mouse.alvo - mouse.f) * .06;
@@ -85,6 +92,7 @@ function criarOnda(tela) {
   for (const fim of ['pointerleave', 'pointerup', 'pointercancel']) area.addEventListener(fim, e => { if (fim !== 'pointerup' || e.pointerType === 'touch') mouse.alvo = 0; });
   controle?.addEventListener('input', () => parado && desenhar(4000));
   const tamanho = new ResizeObserver(medir); tamanho.observe(tela);
+  if (home) document.fonts.ready.then(medir);
   const vista = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; ligar(); }); vista.observe(tela);
   document.addEventListener('visibilitychange', ligar);
 }
